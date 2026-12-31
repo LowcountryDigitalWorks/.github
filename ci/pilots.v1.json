@@ -1,0 +1,210 @@
+{
+  "owner-console": {
+    "pr": 20,
+    "repo_id": 1408293186,
+    "profiles": ["core", "js-ts"],
+    "extra": ["format", "build"],
+    "head": "3710372ba6965511bd7bea4c9f025e530c9d5cb5",
+    "base": "2bc85ec92d59dce177c4c3b3c6ef4ccaa3eb583f",
+    "merge": "8c6c905e6708fd6b8828bb0debcdb7813bafa755",
+    "tree": "2003e1c9615a65acdb475fbde707addc5a19a39c",
+    "flows": {
+      "checks.yml": {
+        "id": 377151809,
+        "run": 52854675757,
+        "attempt": 1,
+        "blob": "d25f9e98ce5763d09fcabc820b236047fc90ef59",
+        "base_blob": "d25f9e98ce5763d09fcabc820b236047fc90ef59",
+        "refs": [
+          {
+            "revision": "d8a2f4ed8a7a56b996c2e6c99cdde9fcf39bb744",
+            "file": "security-secrets.yml"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 163620770295,
+            "name": "Typecheck, contract tests, formatting, and build",
+            "partition": "single",
+            "checkout": "Checkout",
+            "steps": {
+              "Typecheck": ["typecheck"],
+              "Contract and fixture tests": ["tests"],
+              "Formatting check": ["format"],
+              "Production build": ["build"]
+            }
+          },
+          {
+            "id": 163620770797,
+            "name": "LDW secret scan / secret-scan",
+            "partition": "single",
+            "checkout": "Check out caller repository history",
+            "steps": {
+              "Scan caller-authoritative Git history without exposing findings": ["secrets"],
+              "Scan caller candidate tree for merge/reconciliation results": ["secrets"]
+            }
+          }
+        ]
+      },
+      "security-codeql.yml": {
+        "id": 380268352,
+        "run": 52854675733,
+        "attempt": 1,
+        "blob": "2fedf7d20a19d330ac957826ccadfd5237fa25ec",
+        "base_blob": "2fedf7d20a19d330ac957826ccadfd5237fa25ec",
+        "refs": [
+          {
+            "revision": "d8a2f4ed8a7a56b996c2e6c99cdde9fcf39bb744",
+            "file": "security-codeql-js.yml"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 163620770340,
+            "name": "codeql / CodeQL JavaScript/TypeScript",
+            "partition": "single",
+            "checkout": "Check out caller repository",
+            "steps": {
+              "Initialize CodeQL": ["codeql"],
+              "Analyze JavaScript/TypeScript": ["codeql"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "gas-engine": {
+    "pr": 211,
+    "repo_id": 1365174600,
+    "profiles": ["core", "js-ts", "api"],
+    "extra": ["build"],
+    "head": "9293f6167937692a39800537703d50f8e11cd1ad",
+    "base": "465bc8497cfb47ff986d1dc6c5b8fe273af3c1ac",
+    "merge": "bd8cf88fd5d79233cc617815b9662ef3cd6b663f",
+    "tree": "d4a434ee2c7130fe0addb168e9ce096ba3db1806",
+    "flows": {
+      "contracts.yml": {
+        "id": 355850547,
+        "run": 52763530653,
+        "attempt": 1,
+        "blob": "6ad5b6865cabd01e903efab4bd7c5c26e0e16453",
+        "base_blob": "6ad5b6865cabd01e903efab4bd7c5c26e0e16453",
+        "refs": [],
+        "jobs": [
+          {
+            "id": 163310057860,
+            "name": "contracts",
+            "partition": "single",
+            "checkout": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "steps": {
+              "Typecheck, build, test, and check schema drift": ["typecheck", "build", "tests", "contracts"],
+              "Audit locked npm dependencies": ["dependencies"]
+            }
+          }
+        ]
+      },
+      "security-baseline.yml": {
+        "id": 391961839,
+        "run": 52763531338,
+        "attempt": 1,
+        "blob": "667a2222cb84f09ec3248c73e3441e3cc7e746d6",
+        "base_blob": "667a2222cb84f09ec3248c73e3441e3cc7e746d6",
+        "refs": [
+          {
+            "revision": "ea28529418ac13b0d529db499ae0168da2a48e4d",
+            "file": "security-codeql-js.yml"
+          },
+          {
+            "revision": "ea28529418ac13b0d529db499ae0168da2a48e4d",
+            "file": "security-secrets.yml"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 163310056995,
+            "name": "secret-scan / secret-scan",
+            "partition": "single",
+            "checkout": "Check out caller repository history",
+            "steps": {
+              "Scan caller-authoritative Git history without exposing findings": ["secrets"],
+              "Scan caller candidate tree for merge/reconciliation results": ["secrets"]
+            }
+          },
+          {
+            "id": 163310057733,
+            "name": "codeql-javascript / CodeQL JavaScript/TypeScript",
+            "partition": "single",
+            "checkout": "Check out caller repository",
+            "steps": {
+              "Initialize CodeQL": ["codeql"],
+              "Analyze JavaScript/TypeScript": ["codeql"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "blood-lab": {
+    "pr": 13,
+    "repo_id": 1515518981,
+    "profiles": ["core", "blood"],
+    "extra": ["shadow"],
+    "head": "b552944fd4f2d8dade2168a21f07534f5464ae9d",
+    "base": "543e11db17ee0d3be8dd291047c5554d675499ed",
+    "merge": "5e87460b85e11bd4a193cfe41975cf0b9caf31dc",
+    "tree": "9836f4fe683e9af0021bbacba0ee5f346c95befb",
+    "flows": {
+      "ci.yml": {
+        "id": 471920278,
+        "run": 52855274974,
+        "attempt": 1,
+        "blob": "dbe753b5208724d3bd58e9199204e2b27a40c29e",
+        "base_blob": "180aacb2557c78e700441301b82703bf8bd264c1",
+        "refs": [
+          {
+            "revision": "48aae1bb54e5857a0113e0a02928b7646de1286c",
+            "file": "security-secrets.yml"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 163622818661,
+            "name": "bloodpdf@1.1.0 shadow comparison",
+            "partition": "single",
+            "checkout": "Checkout",
+            "steps": {
+              "Render 3x and compare deterministic baseline": ["shadow"]
+            }
+          },
+          {
+            "id": 163622819025,
+            "name": "blood check, test, differential, and determinism",
+            "partition": "single",
+            "checkout": "Checkout",
+            "steps": {
+              "ledger-validator (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "schema-validator (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "dc-export-validator (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "sx-attachment-metadata (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "sx-evidence-verifier (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "sx-thread-lifecycle (check, test, build, differential)": ["compiler", "unit", "differential"],
+              "receipt-redactor (check, test, build, positive + negative fixtures)": ["compiler", "unit"],
+              "Check coverage replay against host and oracle twice": ["differential"],
+              "bloodpdf-demo (schema validation and SHA-256 determinism)": ["shadow"]
+            }
+          },
+          {
+            "id": 163622819270,
+            "name": "LDW secret scan / secret-scan",
+            "partition": "single",
+            "checkout": "Check out caller repository history",
+            "steps": {
+              "Scan caller-authoritative Git history without exposing findings": ["secrets"],
+              "Scan caller candidate tree for merge/reconciliation results": ["secrets"]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
