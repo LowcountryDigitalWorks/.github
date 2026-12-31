@@ -1,0 +1,43 @@
+{
+  "version": "ldw.ci.v1",
+  "max_age_hours": 24,
+  "profiles": {
+    "core": ["secrets", "workflows"],
+    "js-ts": ["typecheck", "tests", "osv", "codeql"],
+    "python": ["python-types", "python-tests", "python-deps"],
+    "blood": ["compiler", "unit", "differential"],
+    "website": ["accessibility", "browser", "performance"],
+    "api": ["contracts", "authorization", "dependencies"],
+    "release": ["integrity", "deployment-validation", "recovery"],
+    "high-assurance": ["isolation", "negative", "independent-review"]
+  },
+  "steps": {
+    "secrets": ["history", "candidate-tree"],
+    "workflows": ["actionlint", "zizmor"],
+    "typecheck": ["types"],
+    "tests": ["suite"],
+    "osv": ["lockfile-scan"],
+    "codeql": ["analyze"],
+    "python-types": ["types"],
+    "python-tests": ["suite"],
+    "python-deps": ["audit"],
+    "compiler": ["check", "build"],
+    "unit": ["test"],
+    "differential": ["compare"],
+    "accessibility": ["a11y"],
+    "browser": ["e2e"],
+    "performance": ["budget"],
+    "contracts": ["schema", "contract-tests"],
+    "authorization": ["allow", "deny"],
+    "dependencies": ["audit"],
+    "integrity": ["verify"],
+    "deployment-validation": ["preflight"],
+    "recovery": ["restore-test"],
+    "isolation": ["fresh", "teardown"],
+    "negative": ["rejection-tests"],
+    "independent-review": ["author-exclusion", "accepted"],
+    "format": ["format-check"],
+    "build": ["compile"],
+    "shadow": ["determinism", "compare"]
+  }
+}

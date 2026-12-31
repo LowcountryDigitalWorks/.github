@@ -1,0 +1,49 @@
+{
+  "owner-console": {
+    "profiles": ["core", "js-ts"],
+    "extra": ["format", "build"],
+    "checks": {
+      "secrets": ["history", "candidate-tree"],
+      "workflows": ["actionlint", "zizmor"],
+      "typecheck": ["types"],
+      "tests": ["suite"],
+      "osv": ["lockfile-scan"],
+      "codeql": ["analyze"],
+      "format": ["format-check"],
+      "build": ["compile"]
+    }
+  },
+  "gas-engine": {
+    "profiles": ["core", "js-ts", "api"],
+    "extra": ["build"],
+    "checks": {
+      "secrets": ["history", "candidate-tree"],
+      "workflows": ["actionlint", "zizmor"],
+      "typecheck": ["types"],
+      "tests": ["suite"],
+      "osv": ["lockfile-scan"],
+      "codeql": ["analyze"],
+      "build": ["compile"],
+      "contracts": ["schema", "contract-tests"],
+      "authorization": ["allow", "deny"],
+      "dependencies": ["audit"]
+    }
+  },
+  "blood-lab": {
+    "profiles": ["core", "blood"],
+    "extra": ["shadow"],
+    "checks": {
+      "secrets": ["history", "candidate-tree"],
+      "workflows": ["actionlint", "zizmor"],
+      "compiler": ["check", "build"],
+      "unit": ["test"],
+      "differential": ["compare"],
+      "shadow": ["determinism", "compare"]
+    },
+    "parts": {
+      "compiler": ["ledger", "schema"],
+      "unit": ["ledger", "schema"],
+      "differential": ["ledger", "schema"]
+    }
+  }
+}
